@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+import 'package:latlong2/latlong.dart';
+
+class ColorConstants {
+  static const Color cPrimaryBtnColor = const Color(0xff34CC34);
+  static const Color cPrimaryBackColor = Colors.white;
+  static const Color cPrimaryTitleColor = const Color(0xff0B0B0B);
+  static const Color cTxtColor2 = const Color(0xff666666);
+}
+
+class ApiURLS {}
+
+class FontStyles {
+  static TextStyle fTitleStyle = TextStyle(
+    color: ColorConstants.cPrimaryTitleColor,
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+  );
+
+  static TextStyle fPBtnStyle = TextStyle(
+    color: Colors.white,
+    fontSize: 16,
+    fontFamily: 'Montserrat-SemiBold',
+    fontWeight: FontWeight.w700,
+    height: 1.25,
+  );
+
+  static TextStyle fPDescStyle = TextStyle(
+    color: ColorConstants.cTxtColor2,
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+  );
+
+  static String fSemiBold = "Montserrat-SemiBold";
+  static String fBold = "Montserrat-Bold";
+  static String fNormal = "Montserrat";
+  static String fLight = "Montserrat-Light";
+  static String fMedium = "Montserrat-Medium";
+}
+
+enum LoginType {
+  NONE,
+  EMAIL,
+  GOOGLE,
+  APPLE,
+}
+
+class AppConstants {
+  static const String mapBoxAccessToken =
+      'pk.eyJ1IjoicmlkZW1vdmUiLCJhIjoiY2xhaXc1d2hqMDB6aDNxbzVycm1xcXl3MiJ9.W2LLRXE5nDkh9OcNa999lw';
+
+  // static const String mapBoxStyleId = 'claixbrwy000014pmbypc3qzp';
+
+  static const String mapBoxStyleId = 'clb8m10q2000914nylpi69vkn';
+
+  static const username = 'ridemove';
+
+  static final myLocation = LatLng(51.5090214, -0.1982948);
+
+  static const String urlTemplate =
+      'https://api.mapbox.com/styles/v1/${AppConstants.username}/${AppConstants.mapBoxStyleId}/tiles/256/{z}/{x}/{y}@2x?access_token=${AppConstants.mapBoxAccessToken}';
+}
+
+class URLS {
+  static const String BASE_URL = "http://69.172.211.116";
+  // static const String BASE_URL = "http://192.168.121.16:8080";
+  static const String API_PREFIX = "/api";
+
+  static const String SEND_REPORT_EMAIL = "/sendReport";
+  static const String SEND_RING = "/sendAlarm";
+  static const String CARD_PAY = "/cardPay";
+  static const String CHANGE_POWER_STATUS = "/changePowerStatus";
+  static const String CHANGE_LOCK_STATUS = "/changeLockStatus";
+
+  static const String TERMS_CONDITION_URL =
+      "https://ridemove.co/terms-of-service";
+  static const String PRIVACY_URL = "https://ridemove.co/privacy-policy/";
+}
+
+class Messages {
+  static const String SUCCESS_SEND_REPORT =
+      "Thank you. Email sent successfully! ";
+
+  static const String NETWORK_ERROR =
+      "Network error. Please check your connection!";
+  static const String ERROR_MSG = "Something went wrong. Please retry!";
+
+  static const String ERROR_UNABLE_FAR_AWAY =
+      "You are too far from this vehicle and need to be closer to reserve it.";
+
+  static const String ERROR_UNABLE_BIKE =
+      "We are unable to process this request. Please try again later.";
+
+  static const String ERROR_INVALID_SCOOTERID =
+      "The scooter code is invalid. Please try again.";
+}
+
+class ImageConstants {
+  static const String RIDE_HISTORY_ACTIVE = "assets/images/history.png";
+  static const String RIDE_HISTORY = "assets/images/history.png";
+
+  static const String PAYMENT_ACTIVE = "assets/images/paybike.png";
+  static const String PAYMENT = "assets/images/paybike.png";
+
+  static const String RIDE_NOW_ACTIVE = "assets/images/ridebike.png";
+  static const String RIDE_NOW = "assets/images/ridenowbike.png";
+
+  static const String HOW_TO_RIDE_ACTIVE = "assets/images/rideicon.png";
+  static const String HOW_TO_RIDE = "assets/images/rideicon.png";
+
+  static const String TERMS_ACTIVE = "assets/images/services.png";
+  static const String TERMS = "assets/images/services.png";
+
+  static const String SUPPORT_ACTIVE = "assets/images/support.png";
+  static const String SUPPORT = "assets/images/support.png";
+
+  static const String SETTINGS_ACTIVE = "assets/images/setting.png";
+  static const String SETTINGS = "assets/images/setting.png";
+}

@@ -1,0 +1,154 @@
+import 'package:Move/Pages/AllowPermissionPage/allow_permission_page.dart';
+import 'package:Move/Pages/AuthPages/SignUp.dart';
+
+import 'package:Move/Pages/AuthPages/forget_password.dart';
+
+import 'package:Move/Pages/AuthPages/login.dart';
+import 'package:Move/Pages/AuthPages/login_input_page.dart';
+import 'package:Move/Pages/HomePage/home_page.dart';
+import 'package:Move/Pages/QRScanPage/allow_camera.dart';
+import 'package:Move/Pages/QRScanPage/enter_code.dart';
+import 'package:Move/Pages/QRScanPage/qr_scan_page.dart';
+import 'package:Move/Pages/SplashPage/splash_page.dart';
+import 'package:Move/Pages/StartRidingPage/start_riding_page.dart';
+import 'package:Move/Pages/TermsSectionPage/index.dart';
+import 'package:Move/Pages/UnlockPage/unlock.dart';
+import 'package:Move/Pages/PaymentPage/pay_method.dart';
+import 'package:Move/Pages/RideNowPage/ride_now.dart';
+import 'package:Move/Routes/routes.dart';
+import 'package:Move/how_ride.dart';
+import 'package:Move/photo_scooter.dart';
+import 'package:Move/ride_detail.dart';
+import 'package:Move/settings.dart';
+import 'package:Move/video.dart';
+import 'package:flutter/material.dart';
+import 'package:page_transition/page_transition.dart';
+
+import '../ride_history.dart';
+
+class RouteGenerator {
+  static Route<dynamic> generateRoute(RouteSettings settings) {
+    final args = settings.arguments;
+    final transitionType = PageTransitionType.fade;
+    switch (settings.name) {
+      case Routes.SPLASH:
+        return PageTransition(
+            child: SplashPage(), type: PageTransitionType.scale);
+
+      case Routes.HOME:
+        return PageTransition(child: HomePage(), type: transitionType);
+
+      case Routes.ALLOW_PERMISSION:
+        // return MaterialPageRoute(
+        //   builder: (_) => AllowPermissionPage(
+        //     data: args,
+        //   ),
+        // );
+        return PageTransition(
+          child: AllowPermissionPage(data: args),
+          type: PageTransitionType.scale,
+          alignment: Alignment.bottomCenter,
+          settings: settings,
+        );
+
+// Menubar routes
+      case Routes.RIDE_HISTORY:
+        return PageTransition(child: RideHistory(), type: transitionType);
+      case Routes.RIDE_DETAIL:
+         return MaterialPageRoute(
+          builder: (_) => RideDetail(
+            data: args,
+          ),
+        );
+      case Routes.PAYMENT_METHODS:
+        return PageTransition(
+          child: PayMethod(
+            data: args,
+          ),
+          type: transitionType,
+        );
+
+      case Routes.RIDE_NOW:
+        return PageTransition(child: HomePage(), type: transitionType);
+      case Routes.HOW_TO_RIDE:
+        return PageTransition(child: Video(), type: transitionType);
+      case Routes.TERMS_OF_SERVICE:
+        return PageTransition(child: TermsSectionPage(), type: transitionType);
+      case Routes.SUPPROT:
+        return PageTransition(child: TermsSectionPage(), type: transitionType);
+      case Routes.SETTINGS:
+        return PageTransition(child: Settings(), type: transitionType);
+      case Routes.ENTERCODE:
+        return PageTransition(child: EnterCode(), type: transitionType);
+      case Routes.QR_SCAN:
+        return PageTransition(child: QRScanPage(), type: transitionType);
+      case Routes.ALLOW_CAMERA:
+        return PageTransition(child: AllowCamera(), type: transitionType);
+
+      // Auth Page
+      case Routes.LOGIN:
+        return PageTransition(child: Login(), type: transitionType);
+      case Routes.LOGIN_INPUT:
+        return PageTransition(child: LoginInputPage(), type: transitionType);
+      case Routes.SIGN_UP:
+        return PageTransition(child: SignUpPage(), type: transitionType);
+      case Routes.FORGET_PASSWORD:
+        return PageTransition(
+            child: ForgetPasswordPage(), type: transitionType);
+
+      case Routes.SIGN_UP:
+        return MaterialPageRoute(builder: (_) => SignUpPage());
+      case Routes.START_RIDING:
+        return PageTransition(
+            child: StartRiding(
+              data: args!,
+            ),
+            type: transitionType);
+      case Routes.UNLOCK:
+        return PageTransition(
+            child: UnLock(
+              isMore: args as bool,
+            ),
+            type: transitionType);
+      case Routes.RIDE_HOME:
+        return PageTransition(child: RideNow(), type: transitionType);
+      case Routes.PHOTO_SCOTTER:
+        return MaterialPageRoute(builder: (_) => PhotoScooter(data: args));
+      case Routes.HOWRIDE:
+        return PageTransition(
+            child: HowRide(
+              data: args,
+            ),
+            type: transitionType);
+// Terms Section
+      // case Routes.TERMSSERVICE:
+      //   return MaterialPageRoute(builder: (_) => TermsService());
+      // case Routes.DRINK:
+      //   return MaterialPageRoute(
+      //       builder: (_) => Drink(
+      //             onNext: () {},
+      //           ));
+      // case Routes.HELMET:
+      //   return MaterialPageRoute(builder: (_) => Helmet());
+      // case Routes.PROHIBIT:
+      //   return MaterialPageRoute(builder: (_) => Prohibit());
+
+      default:
+        // If there is no such named route in the switch statement, e.g. /third
+        return _errorRoute();
+    }
+  }
+
+  static Route<dynamic> _errorRoute() {
+    return MaterialPageRoute(builder: (_) {
+      return Scaffold(
+        appBar: AppBar(
+          title: Text('Error'),
+        ),
+        body: Center(
+          child: Text('ERROR'),
+        ),
+      );
+    });
+  }
+}
